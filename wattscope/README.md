@@ -1,4 +1,4 @@
-# WattScope AI — experimental calculation core
+# Axenomiq — experimental calculation core
 
 A vendor-neutral research prototype for comparing digital AI and industrial automation alternatives using energy, cost, latency and task quality. The original AWS energy ETL pipeline is retained separately.
 
@@ -16,4 +16,10 @@ All money inputs must share a currency and all workloads must share a time perio
 ## Beta release gates (not yet implemented)
 Interactive local-first workbench, source/version registry, measured-versus-estimated evidence labels, comparable functional units, feasibility and safety constraints, scenario comparisons, uncertainty and sensitivity analysis, professional exports, privacy controls and browser regression tests. No paid model calls or industrial equipment control. Independent validation and user pilots are required before making commercial performance claims.
 
-The name WattScope AI is provisional pending availability checks.
+The name Axenomiq is provisional pending domain and trademark clearance.
+
+## Product direction
+
+**Measure before you scale.**
+
+Axenomiq is an independent research and engineering project exploring the cost, energy demand and practical value of AI and industrial automation. Compare models and deployment options, evaluate whether automation is worthwhile, and document the assumptions behind each decision. The goal is to identify the simplest feasible solution that meets the required quality, cost and operational constraints.
