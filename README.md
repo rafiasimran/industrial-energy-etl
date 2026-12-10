@@ -8,6 +8,8 @@ I built this to learn AWS and Terraform properly, and deployed it in my own AWS 
 
 ## Interactive Pipeline Observatory
 
+**[Open the live application](https://industrial-energy-etl.vercel.app)**
+
 The standalone browser demonstration lives in `web/`. Load the built-in eight-record synthetic fixture or upload a CSV locally, inspect cleaning results and export cleaned readings and quality reports. No AWS credentials or requests are required. This JavaScript demonstration is not an exact pandas implementation; the Python Lambda remains authoritative.
 
 Run locally with `python -m http.server 8000 --directory web` and open `http://localhost:8000`. Run browser-engine unit tests with `node --test web/engine.test.mjs`. Deploy only the `web/` directory to Vercel.
