@@ -1,0 +1,17 @@
+name: ETL web tests
+on:
+  push:
+    paths: ['web/**', '.github/workflows/etl-web.yml']
+  pull_request:
+    paths: ['web/**', '.github/workflows/etl-web.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630de75ee73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node --test web/engine.test.mjs
+      - run: node --check web/app.mjs
