@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {compareAlternatives,sensitivity} from './decision.mjs';
+const options=[{name:'Rules',cost:100,kWh:10,latency:20,quality:.97,safe:true},{name:'LLM',cost:300,kWh:50,latency:200,quality:.98,safe:true},{name:'Unverified',cost:1,kWh:1,latency:1,quality:1,safe:false}];
+const req={minQuality:.95,maxLatency:1000};
+test('exclude unsafe options',()=>assert.equal(compareAlternatives(options,req).evaluated[2].reasons.length,1));
+test('quality tradeoff retains both eligible alternatives',()=>assert.equal(compareAlternatives(options,req).frontier.length,2));
+test('lowest eligible cost',()=>assert.equal(compareAlternatives(options,req).lowestCost.name,'Rules'));
+test('no feasible options',()=>assert.equal(compareAlternatives(options,{...req,minQuality:1}).lowestCost,null));
+test('latency constraint',()=>assert.equal(compareAlternatives(options,{...req,maxLatency:30}).frontier.length,1));
+test('reject invalid quality',()=>assert.throws(()=>compareAlternatives(options,{...req,minQuality:2}),RangeError));
+test('sensitivity bounds',()=>assert.deepEqual(sensitivity(10,8,15),{low:8,base:10,high:15,downside:2,upside:5}));
+test('invalid sensitivity range',()=>assert.throws(()=>sensitivity(10,12,15),RangeError));
